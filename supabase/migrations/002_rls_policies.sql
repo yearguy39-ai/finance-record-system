@@ -1,66 +1,131 @@
--- Row Level Security – each user only sees their own data
+-- ============================================================
+-- Row Level Security (RLS) for Finance Record System
+-- Project: zygaphnxewtzikmlorpy
+-- ============================================================
+-- Rules:
+--   • Every user can only read / write their own rows
+--   • auth.uid() is the currently authenticated user id
+--   • Profiles are created automatically by the trigger in 001
+-- ============================================================
 
-alter table public.profiles enable row level security;
-alter table public.accounts enable row level security;
-alter table public.categories enable row level security;
+-- 1. Enable RLS on all tables
+alter table public.profiles     enable row level security;
+alter table public.accounts     enable row level security;
+alter table public.categories   enable row level security;
 alter table public.transactions enable row level security;
 
--- Profiles
+-- ------------------------------------------------------------
+-- PROFILES
+-- ------------------------------------------------------------
+-- Users can read and update only their own profile.
+-- Insert is handled by the security-definer trigger (handle_new_user).
+
+drop policy if exists "Users can view own profile"   on public.profiles;
+drop policy if exists "Users can update own profile" on public.profiles;
+
 create policy "Users can view own profile"
-  on public.profiles for select
+  on public.profiles
+  for select
   using (auth.uid() = id);
 
 create policy "Users can update own profile"
-  on public.profiles for update
-  using (auth.uid() = id);
+  on public.profiles
+  for update
+  using (auth.uid() = id)
+  with check (auth.uid() = id);
 
--- Accounts
+-- ------------------------------------------------------------
+-- ACCOUNTS
+-- ------------------------------------------------------------
+
+drop policy if exists "Users can view own accounts"   on public.accounts;
+drop policy if exists "Users can insert own accounts" on public.accounts;
+drop policy if exists "Users can update own accounts" on public.accounts;
+drop policy if exists "Users can delete own accounts" on public.accounts;
+
 create policy "Users can view own accounts"
-  on public.accounts for select
+  on public.accounts
+  for select
   using (auth.uid() = user_id);
 
 create policy "Users can insert own accounts"
-  on public.accounts for insert
+  on public.accounts
+  for insert
   with check (auth.uid() = user_id);
 
 create policy "Users can update own accounts"
-  on public.accounts for update
-  using (auth.uid() = user_id);
+  on public.accounts
+  for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
 
 create policy "Users can delete own accounts"
-  on public.accounts for delete
+  on public.accounts
+  for delete
   using (auth.uid() = user_id);
 
--- Categories
+-- ------------------------------------------------------------
+-- CATEGORIES
+-- ------------------------------------------------------------
+
+drop policy if exists "Users can view own categories"   on public.categories;
+drop policy if exists "Users can insert own categories" on public.categories;
+drop policy if exists "Users can update own categories" on public.categories;
+drop policy if exists "Users can delete own categories" on public.categories;
+
 create policy "Users can view own categories"
-  on public.categories for select
+  on public.categories
+  for select
   using (auth.uid() = user_id);
 
 create policy "Users can insert own categories"
-  on public.categories for insert
+  on public.categories
+  for insert
   with check (auth.uid() = user_id);
 
 create policy "Users can update own categories"
-  on public.categories for update
-  using (auth.uid() = user_id);
+  on public.categories
+  for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
 
 create policy "Users can delete own categories"
-  on public.categories for delete
+  on public.categories
+  for delete
   using (auth.uid() = user_id);
 
--- Transactions
+-- ------------------------------------------------------------
+-- TRANSACTIONS
+-- ------------------------------------------------------------
+
+drop policy if exists "Users can view own transactions"   on public.transactions;
+drop policy if exists "Users can insert own transactions" on public.transactions;
+drop policy if exists "Users can update own transactions" on public.transactions;
+drop policy if exists "Users can delete own transactions" on public.transactions;
+
 create policy "Users can view own transactions"
-  on public.transactions for select
+  on public.transactions
+  for select
   using (auth.uid() = user_id);
 
 create policy "Users can insert own transactions"
-  on public.transactions for insert
+  on public.transactions
+  for insert
   with check (auth.uid() = user_id);
 
 create policy "Users can update own transactions"
-  on public.transactions for update
-  using (auth.uid() = user_id);
+  on public.transactions
+  for update
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
 
 create policy "Users can delete own transactions"
-  on public.transactions for delete
+  on public.transactions
+  for delete
   using (auth.uid() = user_id);
+
+-- ============================================================
+-- Done. After running this file:
+--   • Open Table Editor → any table → "RLS enabled" should be on
+--   • Test with two different users: each must see only their data
+-- ============================================================
