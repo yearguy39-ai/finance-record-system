@@ -1,89 +1,73 @@
 # Finance Record System
 
-Modular finance record management system with separate libraries for easy maintenance.
+Complete modular finance management system connected to Supabase.
 
-**GitHub Project:** [Project #2](https://github.com/users/yearguy39-ai/projects/2)  
-**Supabase Project:** `zygaphnxewtzikmlorpy`
+**Repo:** https://github.com/yearguy39-ai/finance-record-system  
+**Supabase:** `zygaphnxewtzikmlorpy`
 
-## Architecture (separate libraries)
+## Features
+
+- Magic-link authentication
+- Accounts (checking, savings, credit, cash, investment)
+- Categories (income & expense)
+- Transactions (create, list, delete)
+- Dashboard with balance, monthly income/expense, recent activity
+- Row Level Security – each user only sees their own data
+- Modular packages for easy maintenance
+
+## Architecture
 
 ```
 packages/
-  core/          → Domain types, entities, pure business rules
-  supabase/      → Supabase client, queries, typed helpers
+  core/          → Domain types + pure helpers
+  supabase/      → Typed client + query functions
 apps/
-  web/           → Next.js App Router frontend
+  web/           → Next.js App Router UI
 supabase/
-  migrations/    → SQL schema for your Supabase project
+  migrations/    → SQL schema + RLS
 ```
 
-This structure keeps domain logic independent of the database and UI so you can change or test each layer easily.
+## Setup
 
-## Quick Start
-
-### 1. Clone & install
+### 1. Install
 
 ```bash
 git clone https://github.com/yearguy39-ai/finance-record-system.git
 cd finance-record-system
-pnpm install   # or npm install / yarn
+npm install   # or pnpm install
 ```
 
-### 2. Connect to Supabase
+### 2. Environment
 
-1. Open your project: https://supabase.com/dashboard/project/zygaphnxewtzikmlorpy
-2. Go to **Project Settings → API**
-3. Copy **Project URL** and **anon public** key
-4. Create `.env.local` in `apps/web/`:
+Create `apps/web/.env.local`:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://zygaphnxewtzikmlorpy.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key-here
 ```
 
-### 3. Apply database schema
+Get the anon key from: Supabase Dashboard → Project Settings → API
 
-In the Supabase Dashboard → **SQL Editor**, run the migration files in order:
+### 3. Database
 
-1. `supabase/migrations/001_initial_schema.sql`
-2. `supabase/migrations/002_rls_policies.sql`
+In Supabase SQL Editor, run the combined script from the earlier message (or the two files in `supabase/migrations/`).
 
-Or use the Supabase CLI:
+Also enable **Email** provider under Authentication → Providers.
 
-```bash
-npx supabase link --project-ref zygaphnxewtzikmlorpy
-npx supabase db push
-```
-
-### 4. Run the app
+### 4. Run
 
 ```bash
-pnpm dev
+npm run dev
 # open http://localhost:3000
 ```
 
-## Features (full stage)
+## Usage flow
 
-- User auth (email + magic link via Supabase Auth)
-- Accounts (bank / cash / credit)
-- Categories (income & expense)
-- Transactions with amount, date, notes, tags
-- Simple dashboard (balance, recent activity)
-- Row Level Security so each user only sees their own data
-
-## Packages
-
-| Package | Purpose |
-|---------|---------|
-| `@finance/core` | Pure TypeScript types + domain helpers |
-| `@finance/supabase` | Typed Supabase client + query functions |
-| `apps/web` | Next.js UI that uses the two libraries |
-
-## Development tips
-
-- Keep business rules inside `packages/core`
-- Keep all SQL / Supabase calls inside `packages/supabase`
-- The web app should only import from the two packages
+1. Open `/login` → enter email → click magic link in email
+2. Create an **Account**
+3. Create some **Categories** (Food, Salary, Rent…)
+4. Add **Transactions**
+5. View everything on the **Dashboard**
 
 ## License
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createClient } from '@/lib/supabase'
 
 export default function LoginPage() {
@@ -8,13 +8,28 @@ export default function LoginPage() {
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
 
+  useEffect(() => {
+    const supabase = createClient()
+    supabase.auth.getUser().then(({ data }) => {
+      if (data.user) window.location.href = '/'
+    })
+  }, [])
+
   async function handleMagicLink(e: React.FormEvent) {
     e.preventDefault()
     setLoading(true)
     setMessage('')
+
     const supabase = createClient()
-    const { error } = await supabase.auth.signInWithOtp({ email })
+    const { error } = await supabase.auth.signInWithOtp({
+      email,
+      options: {
+        emailRedirectTo: typeof window !== 'undefined' ? window.location.origin : undefined,
+      },
+    })
+
     setLoading(false)
+
     if (error) {
       setMessage(error.message)
     } else {
@@ -23,15 +38,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ maxWidth: 400, margin: '2rem auto' }}>
+    <div style={{ maxWidth: 420, margin: '3rem auto' }}>
       <div className="card">
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '1rem' }}>
+        <h2 style={{ fontSize: '1.5rem', fontWeight: 600, marginBottom: '0.5rem' }}>
           Sign in
         </h2>
+        <p className="text-muted" style={{ marginBottom: '1.5rem' }}>
+          Enter your email and we will send you a magic link.
+        </p>
+
         <form onSubmit={handleMagicLink}>
-          <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem' }}>
-            Email
-          </label>
+          <label className="label">Email</label>
           <input
             className="input"
             type="email"
@@ -45,8 +62,11 @@ export default function LoginPage() {
             {loading ? 'Sending…' : 'Send magic link'}
           </button>
         </form>
+
         {message && (
-          <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: '#64748b' }}>{message}</p>
+          <p style={{ marginTop: '1rem', fontSize: '0.875rem', color: message.includes('Check') ? '#16a34a' : '#dc2626' }}>
+            {message}
+          </p>
         )}
       </div>
     </div>

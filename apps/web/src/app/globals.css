@@ -7,21 +7,29 @@
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
+  color: #0f172a;
+  background: #f8fafc;
 }
 
 a {
-  color: inherit;
+  color: #2563eb;
   text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
 }
 
 button, input, select, textarea {
   font: inherit;
 }
 
+/* Layout */
 .min-h-screen { min-height: 100vh; }
 .bg-slate-50 { background-color: #f8fafc; }
 .bg-white { background-color: #fff; }
 .text-slate-900 { color: #0f172a; }
+.text-slate-500 { color: #64748b; }
 .border-b { border-bottom: 1px solid #e2e8f0; }
 .mx-auto { margin-left: auto; margin-right: auto; }
 .max-w-5xl { max-width: 64rem; }
@@ -36,14 +44,18 @@ button, input, select, textarea {
 .font-semibold { font-weight: 600; }
 .tracking-tight { letter-spacing: -0.025em; }
 .text-sm { font-size: 0.875rem; }
-.hover\\:underline:hover { text-decoration: underline; }
+.hidden { display: none; }
 
+@media (min-width: 640px) {
+  .sm\\:inline { display: inline; }
+}
+
+/* Components */
 .card {
   background: white;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   padding: 1.25rem;
-  margin-bottom: 1rem;
 }
 
 .btn {
@@ -57,9 +69,11 @@ button, input, select, textarea {
   color: white;
   cursor: pointer;
   font-weight: 500;
+  font-size: 0.875rem;
 }
 
 .btn:hover { opacity: 0.9; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-outline {
   background: white;
@@ -67,11 +81,35 @@ button, input, select, textarea {
   border: 1px solid #e2e8f0;
 }
 
+.btn-link {
+  background: none;
+  border: none;
+  color: #2563eb;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.btn-link:hover { text-decoration: underline; }
+
 .input {
   width: 100%;
   padding: 0.5rem 0.75rem;
   border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
+  background: white;
+}
+
+.input:focus {
+  outline: 2px solid #94a3b8;
+  outline-offset: 1px;
+}
+
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
 }
 
 .table {
@@ -79,9 +117,10 @@ button, input, select, textarea {
   border-collapse: collapse;
 }
 
-.table th, .table td {
+.table th,
+.table td {
   text-align: left;
-  padding: 0.75rem;
+  padding: 0.75rem 0.5rem;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -90,4 +129,108 @@ button, input, select, textarea {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: #64748b;
+  font-weight: 600;
+}
+
+/* Page helpers */
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.text-muted { color: #64748b; }
+.text-green { color: #16a34a; }
+.text-red { color: #dc2626; }
+
+.error-box {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.badge-income { background: #dcfce7; color: #166534; }
+.badge-expense { background: #fee2e2; color: #991b1b; }
+.badge-transfer { background: #e0e7ff; color: #3730a3; }
+
+.accounts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.account-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.account-item:last-child {
+  border-bottom: none;
+}
+
+.cat-list {
+  list-style: none;
+}
+
+.cat-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.cat-list li:last-child {
+  border-bottom: none;
 }
